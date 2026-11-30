@@ -11897,7 +11897,10 @@ if (sampleCount != RxBase) {
   Prev_mA = Now_mA;
   HavePrev = 1;
 }
-if (!SleepDone &amp;&amp; elapsed &gt;= 90000) testStepFail("SOCWU_Sleep", "no fresh CAB sleep jump in 90 s");</code>
+if (!SleepDone &amp;&amp; elapsed &gt;= 90000) {
+  SleepDone = 1;
+  testStepFail("SOCWU_Sleep", "no fresh CAB sleep jump in 90 s");
+}</code>
           </caplinline>
           <wait>
             <title>等待下一次 CAB 电流采样</title>

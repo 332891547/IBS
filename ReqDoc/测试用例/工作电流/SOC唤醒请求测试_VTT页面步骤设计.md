@@ -65,4 +65,18 @@ Sequence 遇到单轮失败应停止下一轮施加输出，同时尝试执行�
 - **真正阻断实施的事件区分：**用户确认 `_Statistics::LIN1::Wakeups` 统计自动唤醒事件，因此其增长**既不能单独判 200 s 内误唤醒，也不能单独判 2.1 h 内低 SOC 请求**。`Frames` 也只是总帧数。当前 `.can` 未实际引用 CAB1500 或 `_Statistics` 变量，现有 VTT 的 Wakeups 轮询也没有将自动唤醒与从节点 LIN 唤醒请求分类。实施时需先从现有 CANoe/LIN 测量配置核实可区分总线请求事件的真实资源；若没有，就新增并编译验证请求事件采集/分类封装，再在 200 s 和 2.1 h 两处使用同一请求证据。**在此资源核实前，两处均不能判通过，也不把“自动唤醒计数不增”作为验收条件。**无需用户再次确认前述 10 条事实。
 - **交付阶段：**已在 `IBSTest/IBSTest.vtt` 增加五个独立单轮实例和四个 60 s 等待；本次未更改 `.can` / `.vparam`。单轮有效须 25 min 满充、SOC=100 且 SOC_STATE=2、200 s 无 LIN 物理唤醒帧、2.1 h 内收到 LIN 物理唤醒帧并由恢复通讯后的新帧标记确认；五轮均完成且满足四次 60 s 间隔才算覆盖。`testWaitForLinWakeupFrame` 为本机 CANoe 12 帮助与安装示例证实的 LIN 唤醒帧等待函数：返回 0 表示超时、1 表示收到帧，-1/-2 是错误；单独的唤醒帧不能证明源节点或唤醒原因，台架仍需核实来源区分及最终报告。
 
-**验证：**最终安全收尾及 2.1 h 截止时间修正后，实际 F6 日志为 `# Compilation succeeded (23:07:10) -- 0 errors, 35 warnings`，`# Test unit created 'C:\Users\HF_company\Desktop\IBS\IBSTest\IBSTest.vtuexe'`。35 个警告中包含 `_Statistics` 分析变量访问提示，不能视为物理唤醒来源的证明。尚未运行真实台架，不能宣称五轮通过、睡眠判据或 SOC 唤醒来源已被实测确认。
+**验证：**最终安全收尾及 2.1 h 截止时间修正后，实际 F6 日志为 `# Compilation succeeded (23:07:10) -- 0 errors, 35 warnings`，`# Test unit created 'C:\Users\HF_company\Desktop\IBS\IBSTest\IBSTest.vtuexe'`。35 个警告中包含 `_Statistics` 分析变量访问提示，不能视为物理唤醒来源的证明。尚未运行真实台架，不能宣称五轮通过、睡眠判据或 SOC 唤醒来源已被实测确认。上述编译日志早于下述超时退出修改，不能作为该修改的编译结果。
+
+## 05 90 s 休眠等待：最小修改方案（已写入 VTT）
+
+`SOCWU_RequestOnce` 的 `While（90 s 内确认 CAB 新帧休眠跳变）` 以 `SleepDone < 1` 为条件。原超时分支只调用 `testStepFail("SOCWU_Sleep", "no fresh CAB sleep jump in 90 s")`；若失败未立即中断，会继续以 200 ms 间隔轮询并重复报错。
+
+最小改法是在原超时分支调用 `testStepFail(...)` **之前**设置 `SleepDone = 1;`，使下一次 `While` 条件判断退出。此改法已写入 VTT；原 CAB 跳变判据、90 s 截止时间、200 ms 间隔和失败文案均未更改。退出循环不代表休眠成功；Case 的 `breakonfail=true` 仍应按原有失败流程处理，不应继续执行休眠后的 5 s 等待和放电步骤。未新增变量或复杂判断。
+
+| 引用或相似位置（当前 VTT） | 核查结果 |
+|---|---|
+| `SOCWU_RequestOnce` | 五轮均调用同一个 Case 定义，修改这一处即可覆盖五轮。 |
+| `SOFWakeChargeDischarge` 充电段、放电段 | 两处超时分支原本都先设置 `SleepDone = 1`，再调用 `testStepFail`；本次无需改动。 |
+| `SOFWakeChargeDischargeOnce` 充电段、放电段 | 两处同样已有超时退出；该定义在 SOF Sequence 调用五次，本次无需改动。 |
+
+本次超时修改已通过 VTT XML 结构与编码检查，但尚未完成该修改的 F6 编译或台架验证。
