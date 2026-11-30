@@ -1,0 +1,12 @@
+# vTESTstudio local state and generated build output
+*.settings
+obj_*/
+*.vtuexe
+*.vtuexe.bak
+
+# Editor and OS leftovers
+*.swp
+*.tmp
+*~
+Thumbs.db
+.DS_Store

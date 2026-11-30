@@ -100,6 +100,34 @@ IBS::SC_LinMonitor_ms	Auto	随后监控 ms	10000	2000
 IBS::SC_SleepWait_ms	Auto	停 LIN 后静置 ms，TBD	60000	2000
 IBS::SC_IntegrationWindow_ms	Auto	连续积分窗口 ms	1200000	20000
 
+Group	静态电流测试
+
+ScalarSingleRecord
+
+Name	Type	Info	Value
+IBS::QCA_Uboot_V	Float	起始供电 UB，旧工程 12.0	12.0
+IBS::QCA_ChargeLimit_A	Float	充电限流 A，旧工程 0.5	0.5
+IBS::QCA_DischargeLimit_A	Float	放电限流 A，旧工程 0.5	0.5
+IBS::QCA_LowestVoltage_V	Float	末段目标电压 V	10.0
+IBS::QCA_SegmentStep_V	Float	相邻段电压差 V	0.5
+IBS::QCA_ArriveTolerance_V	Float	到压允许差 V	0.5
+IBS::QCA_PeakLimit_mA	Float	最大静态电流限值 mA	0.250
+IBS::QCA_WakeThresh_mA	Float	唤醒判定电流门槛 mA	10.0
+IBS::QCA_WakeReset_mA	Float	唤醒回落复位门槛 mA	4.0
+IBS::QCA_SleepEntry_mA	Float	进入休眠的电流上限 mA	1.0
+IBS::QCA_SampleInterval_ms	Integer	休眠与斜坡采样间隔 ms	2000
+IBS::QCA_Window_ms	Integer	稳定电流积分窗口 ms	10000
+IBS::QCA_RampTime_ms	Integer	每段 0.5 V 连续线性下降时长 ms，需求口径	60000
+IBS::QCA_QuietHold_ms	Integer	无唤醒时休眠保持时长 ms，需求口径	600000
+
+
+ScalarMultiRecord
+
+Name	Type	Info	Value
+SelectorType	[Mode]		Normal	Test
+IBS::QCA_ArriveTimeout_ms	Auto	到压限时 ms	5000	2000
+IBS::QCA_WindowTimeout_ms	Auto	等积分窗口完成限时 ms	30000	30000
+
 Group	SOC自校准测试
 
 ScalarSingleRecord
@@ -261,3 +289,47 @@ SelectorType	[Mode]		Normal	Test
 IBS::IGTV_Ramp_ms	Auto	单个变化沿总时长 ms，原文 1.8 ms，按确认取 1.8 s	1800	1800
 IBS::IGTV_VoltageTimeout_ms	Auto	每档到压超时 ms	200	200
 IBS::IGTV_LowWindow_ms	Auto	9 V 阶段通信确认窗口 ms，原文 tpruf	500	500
+
+Group	长时间过电压测试
+
+ScalarSingleRecord
+
+Name	Type	Info	Value
+IBS::OV_HoldV_V	Float	加压电压 V，原文 18 V	18.0
+IBS::OV_NominalV_V	Float	恢复常规电压 V	12.0
+IBS::OV_ChargeLimit_A	Float	充电限流 A	0.5
+IBS::OV_DischargeLimit_A	Float	放电限流 A	0.5
+IBS::OV_VoltageTolerance_V	Float	DVM 到压容差 V	0.5
+IBS::OV_ArriveTimeout_ms	Integer	到压超时 ms	5000
+IBS::OV_ChamberTemp_C	Float	箱温设定 ℃，Tmax 未定前暂定值	80.0
+IBS::OV_TempTolerance_C	Float	IBS 温度与箱温允许差 ℃	5.0
+IBS::OV_TempSample_ms	Integer	温度比较采样间隔 ms	1000
+IBS::OV_TempMaxWait_ms	Integer	等待温度稳定的最长 ms	7200000
+
+
+ScalarMultiRecord
+
+Name	Type	Info	Value
+SelectorType	[Mode]		Normal	Test
+IBS::OV_Hold_ms	Auto	18 V 保持监控 ms，原文 60 min	3600000	20000
+IBS::OV_TempStable_ms	Auto	温度连续符合 ms，确认值 5 min	300000	20000
+
+Group	7.13复位测试
+
+ScalarSingleRecord
+
+Name	Type	Info	Value
+IBS::RST713_StartVoltage_V	Float	起始电压 UBmin，单位 V	12.0
+IBS::RST713_BoundaryVoltage_V	Float	分段界点电压，单位 V	6.0
+IBS::RST713_HighStep_V	Float	6 V 以上电压步长，单位 V	0.5
+IBS::RST713_LowStep_V	Float	6 V 以下电压步长，单位 V	0.2
+IBS::RST713_ZeroVoltage_V	Float	复位最低目标电压，单位 V	0.0
+IBS::RST713_HoldLong_ms	Integer	长保持时间，单位 ms	5000
+IBS::RST713_HoldShort_ms	Integer	短保持时间，单位 ms	100
+IBS::RST713_ArriveObserve_ms	Integer	到压后观察时间，单位 ms	200
+IBS::RST713_HighTolerance_V	Float	常规到位容差，单位 V	0.5
+IBS::RST713_LowTolerance_V	Float	低压到位容差，单位 V	0.2
+IBS::RST713_ChargeLimit_A	Float	充电限流，单位 A	0.5
+IBS::RST713_DischargeLimit_A	Float	放电限流，单位 A	0.5
+IBS::RST713_RecoveryTimeout_ms	Integer	状态 A 三帧正常恢复超时，单位 ms	3000
+

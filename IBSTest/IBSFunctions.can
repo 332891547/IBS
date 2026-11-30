@@ -6,6 +6,11 @@ includes
 variables
 {
   int gIBSCleanupFailed;
+  int gOV_TempGood_ms;
+  int gOV_TempElapsed_ms;
+  int gOV_HoldElapsed_ms;
+  float gOV_TBatt_C;
+  int gOV_TempSt;
 }
 
 /* ============================================================================
@@ -587,12 +592,23 @@ export int LIN_OpenNormal()
                timeout, @sysvar::LIN::LINMsg_RxCounter, target);
   return -1;
 }
+/* 电源电压上限：默认为电池允许上限 15.5 V，只有电池与 CAB1500 命令均为断开时放宽到 20 V（7.11 过电压用例）。
+   依据：用户确认 18 V 上限改用电池接入前提；未隔离时仍保持原 15.5 V 限制，不影响其他用例。
+   限制：只读继电器命令位，不代表物理触点状态；设备额定能力未验证。 */
+float PWR_MaxVoltage()
+{
+  if (@sysvar::Power_RelayCrtl::BatteryConnectEquipment == 0 &&
+      @sysvar::Power_RelayCrtl::CAB1500_PowerCtrl == 1)
+    return 20.0;
+  return 15.5;
+}
+
 /* 电源配置：检查电压与限流后写三项设定，不验证实际输出。电池已接入时同样允许配置；调用方须在开输出前用 DVM 确认实测电池电压在 10~15 V 内。 */
 export int PWR_Configure(float V, float Ichg, float Idchg)
 {
   /* 设定值非法：电压须在电池允许范围内且 8..15.5 V，充放电限流须在 0..11 A */
   if (!(V >= (float)syspar::IBS::TB_BatteryMin_V &&
-        V <= (float)syspar::IBS::TB_BatteryMax_V && V >= 8.0 && V <= 15.5) ||
+        V <= (float)syspar::IBS::TB_BatteryMax_V && V >= 8.0 && V <= PWR_MaxVoltage()) ||
       !(Ichg >= 0.0 && Ichg <= 11.0) || !(Idchg >= 0.0 && Idchg <= 11.0))
   {
     write("[MOD=PWR][INVALID] configure V=%.3f Ichg=%.3f Idchg=%.3f A", V, Ichg, Idchg);
@@ -616,7 +632,7 @@ export int PWR_On()
   /* 开输出前复核：电压与限流必须在范围内，任一不满足即拒绝；不再检查电池连接命令 */
   if (!(voltage >= (float)syspar::IBS::TB_BatteryMin_V &&
         voltage <= (float)syspar::IBS::TB_BatteryMax_V &&
-        voltage >= 8.0 && voltage <= 15.5) ||
+        voltage >= 8.0 && voltage <= PWR_MaxVoltage()) ||
       @sysvar::N8361::Set_ChargeCurrent < 0.0 ||
       @sysvar::N8361::Set_ChargeCurrent > 11.0 ||
       @sysvar::N8361::Set_DicChargeCurrent < 0.0 ||
@@ -659,6 +675,14 @@ export testfunction LIN_Stop_Check()
 }
 
 /* 用例体开 LIN 节点：调用 LIN_OpenNormal；清零或等帧失败则报告失败。 */
+/* 用例体恢复 LIN 节点（7.11）：与 LIN_OpenNormal_Check 相同能力，单独命名便于页面表达“恢复通讯”。
+   限制：内部会先停表并清计数，旧计数不会当作本轮帧数；失败同样判失败。 */
+export testfunction LIN_ReopenNormal_Check()
+{
+  if (LIN_OpenNormal() < 0)
+    testStepFail("LINReopenBlocked", "Normal LIN schedule restore or frame-count wait failed");
+}
+
 export testfunction LIN_OpenNormal_Check()
 {
   /* LIN_OpenNormal 返回负值：清零或等帧失败 */
@@ -901,4 +925,152 @@ export testfunction WorkVoltage_Monitor5min_Check(int CycleIndex, int Direction,
   else
     testStepFail("WorkVoltage_Hold", "cycle=%d dir=%d target=%.1f failed in %d of 30 windows",
                  CycleIndex, Direction, TargetVoltage, failedWindows);
+}
+
+/* ============================================================================
+   7.11 长时间过电压测试专用节点
+   说明：由 IBSTest.vtt 的 ts_definition OverVoltageLongRunTest 通过 caplfunction 调用。
+         只复用既有节点的能力，不替换 7.1 等用例的实现。
+   限制：全部为页面可见步骤的辅助赋值/判据，流程仍留在 Test Case 内。
+          继电器只有命令位，无物理触点回读；设备输出无独立状态回读。
+   ============================================================================ */
+
+/* 【7.11】预热段开始：清零温度连续合格计时与循环时长。参数非法直接判失败。 */
+export testfunction OV_TempStable_Begin_Check()
+{
+  int sampleMs;                                       /* 温度比较采样间隔 ms */
+  int stableMs;                                       /* 温度连续符合要求 ms */
+  int maxWaitMs;                                      /* 等待温度稳定的最长 ms */
+  sampleMs  = (int)syspar::IBS::OV_TempSample_ms;
+  stableMs  = (int)syspar::IBS::OV_TempStable_ms;
+  maxWaitMs = (int)syspar::IBS::OV_TempMaxWait_ms;
+  /* 三个时长必须为正，否则会空转或立即退出 */
+  if (sampleMs < 1 || stableMs < 1 || maxWaitMs < 1)
+  {
+    testStepFail("OV_TempParam", "OV_TempSample_ms=%d OV_TempStable_ms=%d OV_TempMaxWait_ms=%d must be >= 1",
+                 sampleMs, stableMs, maxWaitMs);
+    return;
+  }
+  gOV_TempGood_ms   = 0;                              /* 连续合格时长清零 */
+  gOV_TempElapsed_ms = 0;                             /* 已等待时长清零 */
+  write("[7.11][TEMP][BEGIN] sample_ms=%d stable_ms=%d max_wait_ms=%d chamber=%.1fC tol=%.1fC",
+        sampleMs, stableMs, maxWaitMs,
+        (float)syspar::IBS::OV_ChamberTemp_C, (float)syspar::IBS::OV_TempTolerance_C);
+}
+
+
+/* 【7.11】预热段累加：本采样点合格则累加，否则连续计时清零。
+   入参 ok：1 表示 Status_Temp=0 且 IBS 温度与箱温设定差在容差内。 */
+export testfunction OV_TempAccumulate_Check(int ok)
+{
+  int sampleMs;
+  sampleMs = (int)syspar::IBS::OV_TempSample_ms;
+  if (ok == 1)
+  {
+    gOV_TempGood_ms = gOV_TempGood_ms + sampleMs;     /* 连续满足，累加 */
+    write("[7.11][TEMP][OK] good_ms=%d elapsed_ms=%d t_batt=%.1fC status=%d",
+          gOV_TempGood_ms, gOV_TempElapsed_ms, (float)gOV_TBatt_C, (int)gOV_TempSt);
+  }
+  else
+  {
+    gOV_TempGood_ms = 0;                              /* 失配重新计时 */
+    write("[7.11][TEMP][BREAK] good_ms reset, elapsed_ms=%d t_batt=%.1fC status=%d",
+          gOV_TempElapsed_ms, (float)gOV_TBatt_C, (int)gOV_TempSt);
+  }
+}
+
+/* 【7.11】保持段开始：清零经过时长。参数非法直接判失败。 */
+export testfunction OV_Hold_Begin_Check()
+{
+  if ((int)syspar::IBS::OV_Hold_ms < 1)
+  {
+    testStepFail("OV_HoldParam", "OV_Hold_ms=%d must be >= 1", (int)syspar::IBS::OV_Hold_ms);
+    return;
+  }
+  gOV_HoldElapsed_ms = 0;                             /* 加压经过时长清零 */
+  write("[7.11][HOLD][BEGIN] hold_ms=%d t=%.3fV dvm=%.3fV",
+        (int)syspar::IBS::OV_Hold_ms, (float)@sysvar::N8361::Set_OutPutVoltage, (float)@sysvar::N8361::DVM_Voltage);
+}
+
+/* 【7.11】保持段循环判据节点：把是否继续循环写回用例变量 HoldRun（1 继续，0 退出）。
+   归入 caplfunction，因为 CAPL Inline 不能调用 .can 中的函数。 */
+export testfunction OV_Hold_Loop_Check(int ok)
+{
+  if ((int)syspar::IBS::OV_Hold_ms < 1)
+  {
+    testStepFail("OV_HoldParam", "OV_Hold_ms=%d must be >= 1", (int)syspar::IBS::OV_Hold_ms);
+    return;
+  }
+  write("[7.11][HOLD][LOOP] elapsed_ms=%d/%d continue=%d",
+        gOV_HoldElapsed_ms, (int)syspar::IBS::OV_Hold_ms,
+        (gOV_HoldElapsed_ms < (int)syspar::IBS::OV_Hold_ms) ? 1 : 0);
+}
+
+/* 【7.11】温度稳定循环判据节点：等待一个采样窗口后，把是否退出循环写回 TempOk（0 继续，1 退出）。
+   归入 caplfunction，因为 CAPL Inline 不能调用 .can 中的函数。 */
+export testfunction OV_TempStable_Loop_Check(int ok)
+{
+  int sampleMs;
+  int stableMs;
+  int maxWaitMs;
+  sampleMs  = (int)syspar::IBS::OV_TempSample_ms;
+  stableMs  = (int)syspar::IBS::OV_TempStable_ms;
+  maxWaitMs = (int)syspar::IBS::OV_TempMaxWait_ms;
+  testWaitForTimeout(sampleMs);                       /* 采样间隔由参数控制 */
+  gOV_TempElapsed_ms = gOV_TempElapsed_ms + sampleMs; /* 累计已等待时长 */
+  if (gOV_TempGood_ms >= stableMs)
+  {
+    write("[7.11][TEMP][LOOP] stable reached good_ms=%d elapsed_ms=%d", gOV_TempGood_ms, gOV_TempElapsed_ms);
+    return;
+  }
+  if (gOV_TempElapsed_ms >= maxWaitMs)
+  {
+    testStepFail("OV_TempTimeout", "IBS temperature did not stay within %.1fC of chamber %.1fC for %d ms within %d ms",
+                 (float)syspar::IBS::OV_TempTolerance_C, (float)syspar::IBS::OV_ChamberTemp_C, stableMs, maxWaitMs);
+    return;
+  }
+  write("[7.11][TEMP][LOOP] keep waiting good_ms=%d elapsed_ms=%d/%d",
+        gOV_TempGood_ms, gOV_TempElapsed_ms, maxWaitMs);
+}
+
+/* 【7.11】保持段单窗口：核对 DVM 在加压电压容差内，并把本窗口实际耗时累加到经过时长。
+   限制：DVM 只在窗口结束时采样一次，不证明两次采样之间无瞬时偏离。 */
+export testfunction OV_Hold_Step_Check()
+{
+  float holdV;                                        /* 加压电压设定 V */
+  float tolV;                                         /* DVM 容差 V */
+  float dvm;                                          /* 本窗口结束时的 DVM */
+  holdV = (float)syspar::IBS::OV_HoldV_V;
+  tolV  = (float)syspar::IBS::OV_VoltageTolerance_V;
+  dvm   = @sysvar::N8361::DVM_Voltage;
+  gOV_HoldElapsed_ms = gOV_HoldElapsed_ms + (int)syspar::IBS::SC_LinMonitor_ms; /* 窗口时长与监控函数一致 */
+  /* 电压偏离目标容差即判失败，单点采样不能代表整段 */
+  if (!(dvm >= holdV - tolV && dvm <= holdV + tolV))
+    testStepFail("OV_HoldDVM", "DVM=%.3fV out of %.1fV +/- %.2fV at elapsed %d ms", dvm, holdV, tolV, gOV_HoldElapsed_ms);
+  write("[7.11][HOLD][WINDOW] elapsed_ms=%d/%d dvm=%.3fV t_batt=%.1fC",
+        gOV_HoldElapsed_ms, (int)syspar::IBS::OV_Hold_ms, dvm, (float)gOV_TBatt_C);
+}
+
+/* 【7.11】预热段温度比较判据：Status_Temp 须为 0，且 IBS 温度与箱温设定差不超过容差。
+   限制：箱温用设定值 OV_ChamberTemp_C，未接入箱体实际温度回读；只证明采样时刻。 */
+export testfunction OV_Temp_Check()
+{
+  float chamberC;                                     /* 箱温设定 ℃ */
+  float tolC;                                         /* 允许差 ℃ */
+  chamberC = (float)syspar::IBS::OV_ChamberTemp_C;
+  tolC     = (float)syspar::IBS::OV_TempTolerance_C;
+  /* 状态非 0 表示 IBS 温度信号有故障，不能用于比较 */
+  if ((int)gOV_TempSt != 0)
+  {
+    testStepFail("OV_TempStatus", "Status_Temp=%d, IBS temperature signal invalid", (int)gOV_TempSt);
+    return;
+  }
+  /* 温度与箱温设定差超出容差即失配 */
+  if (!(gOV_TBatt_C >= chamberC - tolC && gOV_TBatt_C <= chamberC + tolC))
+  {
+    testStepFail("OV_TempCompare", "T_BATT=%.1fC vs chamber %.1fC beyond +/- %.1fC",
+                 (float)gOV_TBatt_C, chamberC, tolC);
+    return;
+  }
+  write("[7.11][TEMP][MATCH] t_batt=%.1fC chamber=%.1fC tol=%.1fC", (float)gOV_TBatt_C, chamberC, tolC);
 }
