@@ -18,7 +18,7 @@
 | Test Sequence / Test Case | `SleepCurrentTest` / `SleepCurrent(float OutPutVoltage)`；另有 `FramePhaseCheck` | `SleepCurrent` 内含停 LIN、休眠静置及 <0.250 mA 判据，不适用于工作电流；**无现成工作电流 Test Case** |
 | CAPL Function | `PWR_Configure_Check(float V, float Ichg, float Idchg)`、`PWR_On_Check()`、`PWR_Off_Check()`、`LIN_OpenNormal_Check()`、`LIN_Stop_Check()`、`PWR_WaitZero_Check()` | 签名取自当前 `IBSFunctions.can` 的 `export testfunction`；`RELAY_SafeSwitch_Check(int state)` 已有但按既定要求暂不接入 |
 | 当前 CAPL 中引用的系统变量 | `N8361::DVM_Voltage`、`LIN::LINMsg_RxCounter`、`LIN::LINMsg_RxCounterClear` 等 | 到压实测与通讯检查； |
-| 当前 VTT 已引用的积分变量 | `IBS_LIN::StaticCurrent_Window_ms`、`StaticCurrent_Clear`、`StaticCurrent_StartNs`、`StaticCurrent_Done`、`StaticCurrent_Time`、`StaticCurrent_Avg`、`StaticCurrent_Sum` | 已有窗口协议；新用例必须验证采样连续性及 600 s 有效覆盖后才判平均值 |
+| 当前 VTT 已引用的积分变量 | `IBS_LIN::StaticCurrent_Window_ms`、`StaticCurrent_Clear`、`StaticCurrent_StartNs`、`StaticCurrent_Done`、`StaticCurrent_Time`、`StaticCurrent_Avg`、`StaticCurrent_Sum`；`CAB1500_500::CANMsg_RxCounter` 已在同一 VTT 的其他用例中引用，外部 CAB1500 脚本每收到一帧 `CAB1500_IP` 递增 | 已有窗口协议；本工作电流用例尚无积分窗口内接收帧数检查；拟增加开窗前/结束时计数对比，不能据此证明全窗口连续采样 |
 | 待接入的候选反馈 | 链接的 `Project_SysVar.vsysvar` 有 `LIN::ResetUBattV`；外部 `CURRENT_CAL.can` 对有效 `U_BATT` 按 `U_BATT/1024+3` 写入 | **当前 `IBSFunctions.can` 和 `IBSTest.vtt` 未引用该变量**；须确认当前 CANoe 测量加载该脚本、更新频率和读数新鲜度后，才能纳入用例清单 |
 | 外部积分来源 | 链接的 `CAB1500_CurrentMeasure.can` 支持 `Window_ms`、`Clear`、`Done`、`Time`、`Avg`；`Avg` 单位 mA | 原用途是静态电流；确认 CAB1500 量程、绕线匝数、工作电流下不饱和，且采样脚本实际运行；断帧时可能低估均值 |
 
@@ -45,18 +45,20 @@
 |---|---|---|---|
 | Set | 写入积分窗口并清零积分状态 | `StaticCurrent_Window_ms`=`WC_IntegrationWindow_ms`；`Clear`/`Done`/`StartNs`=0 | 原生节点 |
 | Wait | 清零释放后等待 20 ms | `20` | 原生节点 |
+| CAPL Inline | 记录本点开窗前 CAB1500 帧数 | `WindowRxBase = (int)@sysvar::CAB1500_500::CANMsg_RxCounter` | 仅赋值；已写入 VTT，待编译 |
 | Set | 触发积分窗口 | `StaticCurrent_Clear`=1 | 原生节点 |
 | Await Value Match | 确认积分窗口已启动 | `StaticCurrent_StartNs` `>` 0，超时 2000 ms | 原生节点 |
 | CAPL Inline | 计算积分超时与有效时长下限 | `IntegrationTimeoutMs` / `WindowSecondsMin` | 仅赋值 |
 | Await Value Match | 等待积分完成（窗口时长 + 5 s） | `StaticCurrent_Done` `==` 1 | 原生节点，超时用变量 |
 | State Check | 判据：积分已完成 | `StaticCurrent_Done` `==` 1 | 原生节点 |
 | State Check | 判据：积分时长覆盖窗口 | `StaticCurrent_Time` `>=` `WindowSecondsMin` | 原生节点 |
+| State Check | 判据：本点积分窗口收到 CAB1500 帧 | `CAB1500_500::CANMsg_RxCounter > WindowRxBase`；不增长则本点失败，不得以 `Avg=0` 判合格 | 原生节点；已写入 VTT，待编译 |
 | State Check | 判据：平均电流严格小于 25 mA | `StaticCurrent_Avg` `<` `WC_AvgLimit_mA` | 原生节点 |
 | CAPL Function | 关闭电源输出 | `PWR_Off_Check()` | 调 `.can` 的 testfunction |
 
 判据取值依据你的答复：充放电限流均设 1 A；到压与 LIN 电压反馈的允许偏差沿用已有 0.5 V 设计；LIN 反馈的 1 s 从首帧通讯建立后开始计时（`LIN_OpenNormal_Check` 已清计数并等够帧数，反馈值必然来自新帧）；积分继续使用 `IBS_LIN::StaticCurrent_*` 窗口协议。
 
-积分时长的下限用 `WC_TimeTolerance_s`（默认 2 s）扣减，避免休眠用例中 `Time` 略小于窗口时长而误判失败的问题；断帧仍会因分母计时、电荷不计而低估平均值，执行时须结合 `CAB1500_500::CANMsg_RxCounter` 或 BLF 日志判断采样是否中断。
+积分时长的下限用 `WC_TimeTolerance_s`（默认 2 s）扣减，避免休眠用例中 `Time` 略小于窗口时长而误判失败的问题。原工作电流用例未检查积分窗口内是否收到 CAB1500 帧；本次新增的计数增长判据仅排除零帧假零，不证明窗口内连续采样。计数器在 5000000 饱和，若达到上限需另行核对原始帧；断帧仍会因分母计时、电荷不计而低估平均值。保留 `WorkCurrentTest` 的 10–14 V 五个 `WorkCurrent` 实例以及原 Preparation / Completion 与其余步骤不变。新增步骤已写入 VTT，尚未编译或台架验证。
 
 ## 05 参数与 Mode 分列
 

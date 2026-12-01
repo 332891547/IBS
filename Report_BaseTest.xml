@@ -1,0 +1,849 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testreport starttime="2026-11-30 18:46:15" timestamp="4.583386" verdicts="5_extended" reportrunstate="TestComplete" abortmode="AbortedTuStop">
+  <testunit starttime="2026-11-30 18:46:15" timestamp="4.583386">
+    <testgroup>
+      <testsequence starttime="2026-11-30 18:46:15" timestamp="4.583386">
+        <testcase starttime="2026-11-30 18:46:15" timestamp="4.733386">
+          <verdict time="2026-11-30 18:46:44" timestamp="34.147386" endtime="2026-11-30 18:46:44" endtimestamp="34.147386" result="pass" />
+          <title>10 V 休眠平均电流</title>
+          <testcaseid>b7c1a2d3-0001-4a01-9b01-000000000010</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:46:44" timestamp="34.147386">
+          <verdict time="2026-11-30 18:47:13" timestamp="63.146386" endtime="2026-11-30 18:47:13" endtimestamp="63.146386" result="pass" />
+          <title>11 V 休眠平均电流</title>
+          <testcaseid>b7c1a2d3-0001-4a01-9b01-000000000011</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:47:13" timestamp="63.146386">
+          <verdict time="2026-11-30 18:47:42" timestamp="92.145000" endtime="2026-11-30 18:47:42" endtimestamp="92.145000" result="pass" />
+          <title>12 V 休眠平均电流</title>
+          <testcaseid>b7c1a2d3-0001-4a01-9b01-000000000012</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:47:42" timestamp="92.145000">
+          <verdict time="2026-11-30 18:48:11" timestamp="121.146386" endtime="2026-11-30 18:48:11" endtimestamp="121.146386" result="pass" />
+          <title>13 V 休眠平均电流</title>
+          <testcaseid>b7c1a2d3-0001-4a01-9b01-000000000013</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:48:11" timestamp="121.146386">
+          <verdict time="2026-11-30 18:48:40" timestamp="150.075000" endtime="2026-11-30 18:48:40" endtimestamp="150.075000" result="pass" />
+          <title>14 V 休眠平均电流</title>
+          <testcaseid>b7c1a2d3-0001-4a01-9b01-000000000014</testcaseid>
+        </testcase>
+        <title>休眠平均电流测试</title>
+        <seqend endtime="2026-11-30 18:48:41" endtimestamp="151.225000" />
+      </testsequence>
+      <testsequence starttime="2026-11-30 18:48:41" timestamp="151.225000">
+        <testcase starttime="2026-11-30 18:48:41" timestamp="151.375000">
+          <verdict time="2026-11-30 18:49:04" timestamp="174.144386" endtime="2026-11-30 18:49:04" endtimestamp="174.144386" result="pass" />
+          <title>10 V 工作平均电流</title>
+          <testcaseid>b7c1a2d3-0002-4a01-9b01-000000000010</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:49:04" timestamp="174.144386">
+          <verdict time="2026-11-30 18:49:26" timestamp="196.142386" endtime="2026-11-30 18:49:26" endtimestamp="196.142386" result="pass" />
+          <title>11 V 工作平均电流</title>
+          <testcaseid>b7c1a2d3-0002-4a01-9b01-000000000011</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:49:26" timestamp="196.142386">
+          <verdict time="2026-11-30 18:49:48" timestamp="218.143386" endtime="2026-11-30 18:49:48" endtimestamp="218.143386" result="pass" />
+          <title>12 V 工作平均电流</title>
+          <testcaseid>b7c1a2d3-0002-4a01-9b01-000000000012</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:49:48" timestamp="218.143386">
+          <verdict time="2026-11-30 18:50:10" timestamp="240.143386" endtime="2026-11-30 18:50:10" endtimestamp="240.143386" result="pass" />
+          <title>13 V 工作平均电流</title>
+          <testcaseid>b7c1a2d3-0002-4a01-9b01-000000000013</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:50:10" timestamp="240.143386">
+          <verdict time="2026-11-30 18:50:32" timestamp="262.142386" endtime="2026-11-30 18:50:32" endtimestamp="262.142386" result="pass" />
+          <title>14 V 工作平均电流</title>
+          <testcaseid>b7c1a2d3-0002-4a01-9b01-000000000014</testcaseid>
+        </testcase>
+        <title>工作电流测试（10–14 V）</title>
+        <seqend endtime="2026-11-30 18:50:33" endtimestamp="263.092386" />
+      </testsequence>
+      <title>工作电流测试</title>
+    </testgroup>
+    <testgroup>
+      <testsequence starttime="2026-11-30 18:50:33" timestamp="263.092386">
+        <testcase starttime="2026-11-30 18:50:33" timestamp="263.242386">
+          <verdict time="2026-11-30 18:50:33" timestamp="263.242386" endtime="2026-11-30 18:50:33" endtimestamp="263.242386" result="none" />
+          <title>Preparation 后接入真实电池（原生 set，绕过 CAPL 软件互锁）</title>
+          <testcaseid>fe6b8f89-e4b1-4664-bc18-93b764f9fe90</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:50:33" timestamp="263.242386">
+          <verdict time="2026-11-30 18:51:35" timestamp="325.042386" endtime="2026-11-30 18:51:35" endtimestamp="325.042386" result="fail" />
+          <title>充电至 IBS 报告 SOC 达到 100%</title>
+          <testcaseid>d9fd07f4-54ac-44ed-99dd-4a9e9de39b12</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:51:35" timestamp="325.042386">
+          <verdict time="2026-11-30 18:51:42" timestamp="332.042386" endtime="2026-11-30 18:51:42" endtimestamp="332.042386" result="none" />
+          <title>100% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>1030c113-c851-4de1-968c-eca8ad5d1522</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:51:42" timestamp="332.042386">
+          <verdict time="2026-11-30 18:51:44" timestamp="333.542386" endtime="2026-11-30 18:51:44" endtimestamp="333.542386" result="fail" />
+          <title>100% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>a921353e-81b0-41a2-a93d-dcfd8aa2dcbd</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:51:44" timestamp="333.542386">
+          <verdict time="2026-11-30 18:52:44" timestamp="393.542386" endtime="2026-11-30 18:52:44" endtimestamp="393.542386" result="none" />
+          <title>100% 档：静置 4 h</title>
+          <testcaseid>a186c494-f364-492b-99dc-7847eb001e9c</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:52:44" timestamp="393.542386">
+          <verdict time="2026-11-30 18:52:45" timestamp="395.242386" endtime="2026-11-30 18:52:45" endtimestamp="395.242386" result="fail" />
+          <title>100% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>60213372-391c-4e1f-bd95-7b481345e9a4</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:52:45" timestamp="395.242386">
+          <verdict time="2026-11-30 18:53:47" timestamp="457.042386" endtime="2026-11-30 18:53:47" endtimestamp="457.042386" result="fail" />
+          <title>放电至 IBS 报告 SOC 达到 90%</title>
+          <testcaseid>6ad1d1f5-421b-4073-989e-40e820e4c259</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:53:47" timestamp="457.042386">
+          <verdict time="2026-11-30 18:53:54" timestamp="464.042386" endtime="2026-11-30 18:53:54" endtimestamp="464.042386" result="none" />
+          <title>90% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>91d53b47-ddf0-4a4e-8da0-0bb5f6043a1f</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:53:54" timestamp="464.042386">
+          <verdict time="2026-11-30 18:53:56" timestamp="465.542386" endtime="2026-11-30 18:53:56" endtimestamp="465.542386" result="fail" />
+          <title>90% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>70dd349c-857f-4c63-909a-7bd1fcaffa18</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:53:56" timestamp="465.542386">
+          <verdict time="2026-11-30 18:54:56" timestamp="525.542386" endtime="2026-11-30 18:54:56" endtimestamp="525.542386" result="none" />
+          <title>90% 档：静置 4 h</title>
+          <testcaseid>96fe02bc-9caa-4873-84a8-0d2c4611d559</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:54:56" timestamp="525.542386">
+          <verdict time="2026-11-30 18:54:57" timestamp="527.242386" endtime="2026-11-30 18:54:57" endtimestamp="527.242386" result="fail" />
+          <title>90% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>0685483a-379e-46e1-bcc8-2f71e61105f8</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:54:57" timestamp="527.242386">
+          <verdict time="2026-11-30 18:54:59" timestamp="529.169386" endtime="2026-11-30 18:54:59" endtimestamp="529.169386" result="pass" />
+          <title>放电至 IBS 报告 SOC 达到 80%</title>
+          <testcaseid>00fd3c5d-6c6e-4932-950c-7bd45a0919bd</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:54:59" timestamp="529.169386">
+          <verdict time="2026-11-30 18:55:06" timestamp="536.169386" endtime="2026-11-30 18:55:06" endtimestamp="536.169386" result="none" />
+          <title>80% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>c95f7423-3078-41f1-92f7-f6e610de06f6</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:55:06" timestamp="536.169386">
+          <verdict time="2026-11-30 18:55:08" timestamp="537.669386" endtime="2026-11-30 18:55:08" endtimestamp="537.669386" result="fail" />
+          <title>80% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>1104073c-dee3-428c-92be-45227db6bd92</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:55:08" timestamp="537.669386">
+          <verdict time="2026-11-30 18:56:08" timestamp="597.669386" endtime="2026-11-30 18:56:08" endtimestamp="597.669386" result="none" />
+          <title>80% 档：静置 4 h</title>
+          <testcaseid>3fd58d1c-9d09-4a77-84e6-e7bc94152135</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:56:08" timestamp="597.669386">
+          <verdict time="2026-11-30 18:56:09" timestamp="599.369386" endtime="2026-11-30 18:56:09" endtimestamp="599.369386" result="fail" />
+          <title>80% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>66e1643e-e03c-4aa1-bc52-182d44befaf7</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:56:09" timestamp="599.369386">
+          <verdict time="2026-11-30 18:57:11" timestamp="661.169386" endtime="2026-11-30 18:57:11" endtimestamp="661.169386" result="fail" />
+          <title>放电至 IBS 报告 SOC 达到 70%</title>
+          <testcaseid>df858b35-baca-459a-9228-4411f3eadbda</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:57:11" timestamp="661.169386">
+          <verdict time="2026-11-30 18:57:18" timestamp="668.169386" endtime="2026-11-30 18:57:18" endtimestamp="668.169386" result="none" />
+          <title>70% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>4fe98dae-ff77-43ff-bf1a-00bb5932bd8e</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:57:18" timestamp="668.169386">
+          <verdict time="2026-11-30 18:57:20" timestamp="669.669386" endtime="2026-11-30 18:57:20" endtimestamp="669.669386" result="fail" />
+          <title>70% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>46de0fe5-8183-496f-9a1a-32a84f13019e</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:57:20" timestamp="669.669386">
+          <verdict time="2026-11-30 18:58:20" timestamp="729.669386" endtime="2026-11-30 18:58:20" endtimestamp="729.669386" result="none" />
+          <title>70% 档：静置 4 h</title>
+          <testcaseid>2bfd87e1-3155-4477-8d01-7cfa49ba0d3b</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:58:20" timestamp="729.669386">
+          <verdict time="2026-11-30 18:58:21" timestamp="731.369386" endtime="2026-11-30 18:58:21" endtimestamp="731.369386" result="fail" />
+          <title>70% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>b09440ca-9d1e-4aa0-9f2b-fd6d6d4a5313</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:58:21" timestamp="731.369386">
+          <verdict time="2026-11-30 18:58:23" timestamp="733.296386" endtime="2026-11-30 18:58:23" endtimestamp="733.296386" result="pass" />
+          <title>放电至 IBS 报告 SOC 达到 60%</title>
+          <testcaseid>93308376-d3c5-41db-a512-035128fe5e54</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:58:23" timestamp="733.296386">
+          <verdict time="2026-11-30 18:58:30" timestamp="740.296386" endtime="2026-11-30 18:58:30" endtimestamp="740.296386" result="none" />
+          <title>60% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>2ac143cf-4078-4061-a4d9-51a82c0cb874</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:58:30" timestamp="740.296386">
+          <verdict time="2026-11-30 18:58:32" timestamp="741.796386" endtime="2026-11-30 18:58:32" endtimestamp="741.796386" result="fail" />
+          <title>60% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>883a53dd-7f9f-46bd-8f62-fb39735cdf32</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:58:32" timestamp="741.796386">
+          <verdict time="2026-11-30 18:59:32" timestamp="801.796386" endtime="2026-11-30 18:59:32" endtimestamp="801.796386" result="none" />
+          <title>60% 档：静置 4 h</title>
+          <testcaseid>92924a6b-b68d-4b3f-84bc-2f56730ed8ac</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:59:32" timestamp="801.796386">
+          <verdict time="2026-11-30 18:59:33" timestamp="803.496386" endtime="2026-11-30 18:59:33" endtimestamp="803.496386" result="fail" />
+          <title>60% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>676b01d4-7a21-4a2d-9eb9-5d5fb3c55519</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 18:59:33" timestamp="803.496386">
+          <verdict time="2026-11-30 19:00:35" timestamp="865.296386" endtime="2026-11-30 19:00:35" endtimestamp="865.296386" result="fail" />
+          <title>放电至 IBS 报告 SOC 达到 50%</title>
+          <testcaseid>4db84c8d-a0e8-4c4e-9024-f94aa2555b59</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:00:35" timestamp="865.296386">
+          <verdict time="2026-11-30 19:00:42" timestamp="872.296386" endtime="2026-11-30 19:00:42" endtimestamp="872.296386" result="none" />
+          <title>50% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>95684e44-d4f3-4069-b7c5-633b7925e580</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:00:42" timestamp="872.296386">
+          <verdict time="2026-11-30 19:00:44" timestamp="873.796386" endtime="2026-11-30 19:00:44" endtimestamp="873.796386" result="fail" />
+          <title>50% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>22878d47-2577-4f8b-bbef-4ba21fb3bae2</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:00:44" timestamp="873.796386">
+          <verdict time="2026-11-30 19:01:44" timestamp="933.796386" endtime="2026-11-30 19:01:44" endtimestamp="933.796386" result="none" />
+          <title>50% 档：静置 4 h</title>
+          <testcaseid>fff39b20-2416-45d4-b03b-4db378a041ca</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:01:44" timestamp="933.796386">
+          <verdict time="2026-11-30 19:01:45" timestamp="935.496386" endtime="2026-11-30 19:01:45" endtimestamp="935.496386" result="fail" />
+          <title>50% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>29d4afa4-ef2c-41d0-b71d-08df0d79b527</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:01:45" timestamp="935.496386">
+          <verdict time="2026-11-30 19:02:47" timestamp="997.296386" endtime="2026-11-30 19:02:47" endtimestamp="997.296386" result="fail" />
+          <title>放电至 IBS 报告 SOC 达到 40%</title>
+          <testcaseid>01c961bb-913c-4f6a-8613-c8278abe042f</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:02:47" timestamp="997.296386">
+          <verdict time="2026-11-30 19:02:54" timestamp="1004.296386" endtime="2026-11-30 19:02:54" endtimestamp="1004.296386" result="none" />
+          <title>40% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>16f85c23-d3fa-494e-ae5b-45b2087228f1</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:02:54" timestamp="1004.296386">
+          <verdict time="2026-11-30 19:02:56" timestamp="1005.796386" endtime="2026-11-30 19:02:56" endtimestamp="1005.796386" result="fail" />
+          <title>40% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>3c1d5adf-ec17-47b8-b423-dce08439aebc</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:02:56" timestamp="1005.796386">
+          <verdict time="2026-11-30 19:03:56" timestamp="1065.796386" endtime="2026-11-30 19:03:56" endtimestamp="1065.796386" result="none" />
+          <title>40% 档：静置 4 h</title>
+          <testcaseid>ed289bb3-6ada-459b-af24-ebc94f38e835</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:03:56" timestamp="1065.796386">
+          <verdict time="2026-11-30 19:03:57" timestamp="1067.496386" endtime="2026-11-30 19:03:57" endtimestamp="1067.496386" result="fail" />
+          <title>40% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>919c4dbe-04e9-4ec1-b584-356b2bca4993</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:03:57" timestamp="1067.496386">
+          <verdict time="2026-11-30 19:04:59" timestamp="1129.296386" endtime="2026-11-30 19:04:59" endtimestamp="1129.296386" result="fail" />
+          <title>放电至 IBS 报告 SOC 达到 30%</title>
+          <testcaseid>11c40b70-a282-42ca-b6db-1e3c5f00bfa7</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:04:59" timestamp="1129.296386">
+          <verdict time="2026-11-30 19:05:06" timestamp="1136.296386" endtime="2026-11-30 19:05:06" endtimestamp="1136.296386" result="none" />
+          <title>30% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>80af1cee-ad1e-4dae-978e-2c1bd6ad7f04</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:05:06" timestamp="1136.296386">
+          <verdict time="2026-11-30 19:05:08" timestamp="1137.796386" endtime="2026-11-30 19:05:08" endtimestamp="1137.796386" result="fail" />
+          <title>30% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>8673ad92-60b9-467e-a58e-cc7703ec2df2</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:05:08" timestamp="1137.796386">
+          <verdict time="2026-11-30 19:06:08" timestamp="1197.796386" endtime="2026-11-30 19:06:08" endtimestamp="1197.796386" result="none" />
+          <title>30% 档：静置 4 h</title>
+          <testcaseid>6d9d8f6d-4fdd-4979-a4c2-9934e5fc4cd3</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:06:08" timestamp="1197.796386">
+          <verdict time="2026-11-30 19:06:09" timestamp="1199.496386" endtime="2026-11-30 19:06:09" endtimestamp="1199.496386" result="fail" />
+          <title>30% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>69a9eae8-4a89-46af-a49e-88fce0066970</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:06:09" timestamp="1199.496386">
+          <verdict time="2026-11-30 19:07:11" timestamp="1261.296386" endtime="2026-11-30 19:07:11" endtimestamp="1261.296386" result="fail" />
+          <title>放电至 IBS 报告 SOC 达到 20%</title>
+          <testcaseid>09b22c83-e6bd-4468-b85d-830767dc6443</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:07:11" timestamp="1261.296386">
+          <verdict time="2026-11-30 19:07:18" timestamp="1268.296386" endtime="2026-11-30 19:07:18" endtimestamp="1268.296386" result="none" />
+          <title>20% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>82709e37-220e-400b-bf59-88a0a9137b98</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:07:18" timestamp="1268.296386">
+          <verdict time="2026-11-30 19:07:21" timestamp="1270.596386" endtime="2026-11-30 19:07:21" endtimestamp="1270.596386" result="fail" />
+          <title>20% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>557adc73-f7f9-485c-ada6-6277012acb97</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:07:21" timestamp="1270.596386">
+          <verdict time="2026-11-30 19:08:21" timestamp="1330.596386" endtime="2026-11-30 19:08:21" endtimestamp="1330.596386" result="none" />
+          <title>20% 档：静置 4 h</title>
+          <testcaseid>37e0ef27-95b9-4908-b020-afb9317ca88e</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:08:21" timestamp="1330.596386">
+          <verdict time="2026-11-30 19:08:22" timestamp="1332.296386" endtime="2026-11-30 19:08:22" endtimestamp="1332.296386" result="fail" />
+          <title>20% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>cb4fa56d-d822-4626-be6e-669141b1f1b7</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:08:22" timestamp="1332.296386">
+          <verdict time="2026-11-30 19:09:24" timestamp="1394.096386" endtime="2026-11-30 19:09:24" endtimestamp="1394.096386" result="fail" />
+          <title>放电至 IBS 报告 SOC 达到 10%</title>
+          <testcaseid>887c9488-9fa6-404f-811b-62ff59e0e59c</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:09:24" timestamp="1394.096386">
+          <verdict time="2026-11-30 19:09:31" timestamp="1401.096386" endtime="2026-11-30 19:09:31" endtimestamp="1401.096386" result="none" />
+          <title>10% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>84599fe6-d0f2-46b6-90d4-ade427cd19dc</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:09:31" timestamp="1401.096386">
+          <verdict time="2026-11-30 19:09:33" timestamp="1402.596386" endtime="2026-11-30 19:09:33" endtimestamp="1402.596386" result="fail" />
+          <title>10% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>29e646be-c5ef-4056-94dc-342d9e5a257a</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:09:33" timestamp="1402.596386">
+          <verdict time="2026-11-30 19:10:33" timestamp="1462.596386" endtime="2026-11-30 19:10:33" endtimestamp="1462.596386" result="none" />
+          <title>10% 档：静置 4 h</title>
+          <testcaseid>359c7537-b825-4be6-aa8b-bccade8dbbdb</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:10:33" timestamp="1462.596386">
+          <verdict time="2026-11-30 19:10:34" timestamp="1464.296386" endtime="2026-11-30 19:10:34" endtimestamp="1464.296386" result="fail" />
+          <title>10% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>106cde4a-dcd1-4038-9b6b-96e97d2d0107</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:10:34" timestamp="1464.296386">
+          <verdict time="2026-11-30 19:11:36" timestamp="1526.096386" endtime="2026-11-30 19:11:36" endtimestamp="1526.096386" result="fail" />
+          <title>放电至 IBS 报告 SOC 达到 0%</title>
+          <testcaseid>56d71f38-984b-406d-9601-924fc01f8f46</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:11:36" timestamp="1526.096386">
+          <verdict time="2026-11-30 19:11:43" timestamp="1533.096386" endtime="2026-11-30 19:11:43" endtimestamp="1533.096386" result="none" />
+          <title>0% 档：复位 IBS（断电 6 s，上电等 1 s）</title>
+          <testcaseid>666b2844-ba93-4b18-8e3c-926501ec9ad5</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:11:43" timestamp="1533.096386">
+          <verdict time="2026-11-30 19:11:45" timestamp="1534.596386" endtime="2026-11-30 19:11:45" endtimestamp="1534.596386" result="fail" />
+          <title>0% 档：读取 SOC 并核对 SOC_STATE 未校准</title>
+          <testcaseid>cc1ea430-c125-4816-8e48-5a333a55a5ab</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:11:45" timestamp="1534.596386">
+          <verdict time="2026-11-30 19:12:45" timestamp="1594.596386" endtime="2026-11-30 19:12:45" endtimestamp="1594.596386" result="none" />
+          <title>0% 档：静置 4 h</title>
+          <testcaseid>d00b08fd-5896-4f0b-9f2a-b2da8259ef96</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:12:45" timestamp="1594.596386">
+          <verdict time="2026-11-30 19:12:46" timestamp="1596.296386" endtime="2026-11-30 19:12:46" endtimestamp="1596.296386" result="fail" />
+          <title>0% 档：读取 SOC 并核对 SOC_STATE 已校准</title>
+          <testcaseid>ae531a37-f319-480b-b417-74392eb6c48a</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:12:46" timestamp="1596.296386">
+          <verdict time="2026-11-30 19:12:46" timestamp="1596.296386" endtime="2026-11-30 19:12:46" endtimestamp="1596.296386" result="none" />
+          <title>正常结束后断开真实电池</title>
+          <testcaseid>ae576d60-2c1a-4fa9-a599-b0b88ae1cff0</testcaseid>
+        </testcase>
+        <title>SOC 自校准功能测试（静置法，11 档）</title>
+        <seqend endtime="2026-11-30 19:12:47" endtimestamp="1597.446386" />
+      </testsequence>
+      <testsequence starttime="2026-11-30 19:12:47" timestamp="1597.446386">
+        <testcase starttime="2026-11-30 19:12:48" timestamp="1597.596386">
+          <verdict time="2026-11-30 19:12:48" timestamp="1597.596386" endtime="2026-11-30 19:12:48" endtimestamp="1597.596386" result="pass" />
+          <title>切换到电压精度接线：断 CAB1500、接真实电池、电源不输出</title>
+          <testcaseid>c41d7a02-0001-4b19-a3d5-6e0b7c2f8a42</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:12:48" timestamp="1597.596386">
+          <verdict time="2026-11-30 19:12:54" timestamp="1603.596386" endtime="2026-11-30 19:12:54" endtimestamp="1603.596386" result="fail" />
+          <title>第 1 组：连续 3 次电压精度</title>
+          <testcaseid>c41d7a02-0002-4b19-a3d5-000000000001</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:12:54" timestamp="1603.596386">
+          <verdict time="2026-11-30 19:13:00" timestamp="1609.596386" endtime="2026-11-30 19:13:00" endtimestamp="1609.596386" result="fail" />
+          <title>第 2 组：连续 3 次电压精度</title>
+          <testcaseid>c41d7a02-0002-4b19-a3d5-000000000002</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:13:00" timestamp="1609.596386">
+          <verdict time="2026-11-30 19:13:06" timestamp="1615.596386" endtime="2026-11-30 19:13:06" endtimestamp="1615.596386" result="fail" />
+          <title>第 3 组：连续 3 次电压精度</title>
+          <testcaseid>c41d7a02-0002-4b19-a3d5-000000000003</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:13:06" timestamp="1615.596386">
+          <verdict time="2026-11-30 19:13:12" timestamp="1621.596386" endtime="2026-11-30 19:13:12" endtimestamp="1621.596386" result="fail" />
+          <title>第 4 组：连续 3 次电压精度</title>
+          <testcaseid>c41d7a02-0002-4b19-a3d5-000000000004</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:13:12" timestamp="1621.596386">
+          <verdict time="2026-11-30 19:13:18" timestamp="1627.596386" endtime="2026-11-30 19:13:18" endtimestamp="1627.596386" result="fail" />
+          <title>第 5 组：连续 3 次电压精度</title>
+          <testcaseid>c41d7a02-0002-4b19-a3d5-000000000005</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:13:18" timestamp="1627.596386">
+          <verdict time="2026-11-30 19:13:18" timestamp="1627.596386" endtime="2026-11-30 19:13:18" endtimestamp="1627.596386" result="none" />
+          <title>测量结束后断开真实电池</title>
+          <testcaseid>c41d7a02-0003-4b19-a3d5-6e0b7c2f8a43</testcaseid>
+        </testcase>
+        <title>电压精度测试</title>
+        <seqend endtime="2026-11-30 19:13:19" endtimestamp="1628.746386" />
+      </testsequence>
+      <testsequence starttime="2026-11-30 19:13:19" timestamp="1628.746386">
+        <testcase starttime="2026-11-30 19:13:19" timestamp="1628.896386">
+          <verdict time="2026-11-30 19:13:19" timestamp="1628.946386" endtime="2026-11-30 19:13:19" endtimestamp="1628.946386" result="none" />
+          <title>断开 CAB1500，保持 IBS 支路接通</title>
+          <testcaseid>43ccee15-9cb9-4aab-98ab-edea848a4b71</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:13:19" timestamp="1628.946386">
+          <verdict time="2026-11-30 19:13:19" timestamp="1628.996386" endtime="2026-11-30 19:13:19" endtimestamp="1628.996386" result="none" />
+          <title>接入真实电池给 IBS 供电</title>
+          <testcaseid>312a80b2-eb19-4399-bab6-06dd86dc7c8d</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:13:19" timestamp="1628.996386">
+          <verdict time="2026-11-30 19:13:19" timestamp="1628.996386" endtime="2026-11-30 19:13:19" endtimestamp="1628.996386" result="fail" />
+          <title>供电前检查：输出关闭、电池接入、实测 10~15 V</title>
+          <testcaseid>7e6b296e-397f-4ab1-a514-cf92b35b0573</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:13:19" timestamp="1628.996386">
+          <verdict time="2026-11-30 19:15:23" timestamp="1752.663386" endtime="2026-11-30 19:15:23" endtimestamp="1752.663386" result="fail" />
+          <title>满充：SOC&gt;70% 且 DVM&gt;13.5 V 后持续充电 25 min，保持温压与 SOC=100</title>
+          <testcaseid>f81e75ef-0639-4bd9-a899-2fd1ff780eef</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:15:23" timestamp="1752.663386">
+          <verdict time="2026-11-30 19:16:23" timestamp="1812.663386" endtime="2026-11-30 19:16:23" endtimestamp="1812.663386" result="none" />
+          <title>满充结束后静置：按 SOC_PointRest_ms</title>
+          <testcaseid>f9ed2a84-6fdf-4914-a6b7-47ae92b3e5c5</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:16:23" timestamp="1812.663386">
+          <verdict time="2026-11-30 19:16:24" timestamp="1814.363386" endtime="2026-11-30 19:16:24" endtimestamp="1814.363386" result="fail" />
+          <title>静置后校验满充结果：SOC=100 且 SOC_STATE=2，并记录实测值</title>
+          <testcaseid>ffe2c221-ef6c-4b67-a0f3-615d7b5fb863</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:16:24" timestamp="1814.363386">
+          <verdict time="2026-11-30 19:16:26" timestamp="1815.863386" endtime="2026-11-30 19:16:26" endtimestamp="1815.863386" result="pass" />
+          <title>90% 档：读取静置后 SOC</title>
+          <testcaseid>c74b2f6e-94d8-42a8-a5d4-9a2437b6430e</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:16:26" timestamp="1815.863386">
+          <verdict time="2026-11-30 19:17:28" timestamp="1877.663386" endtime="2026-11-30 19:17:28" endtimestamp="1877.663386" result="fail" />
+          <title>90% 档：充电至 IBS 报告 SOC 达到 90%</title>
+          <testcaseid>34593ae5-8fdb-4c6c-ae20-61f7d9c23e84</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:17:28" timestamp="1877.663386">
+          <verdict time="2026-11-30 19:17:29" timestamp="1879.163386" endtime="2026-11-30 19:17:29" endtimestamp="1879.163386" result="pass" />
+          <title>90% 档：调节后读取 SOC</title>
+          <testcaseid>acda060c-e6e8-4199-88df-2639fedd3f4d</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:17:29" timestamp="1879.163386">
+          <verdict time="2026-11-30 19:18:31" timestamp="1940.963386" endtime="2026-11-30 19:18:31" endtimestamp="1940.963386" result="fail" />
+          <title>90% 档：反向充电至 SOC 达到 90%</title>
+          <testcaseid>34bfc6c8-9eb8-4a95-a80b-e1e7c923f58d</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:18:31" timestamp="1940.963386">
+          <verdict time="2026-11-30 19:18:32" timestamp="1942.463386" endtime="2026-11-30 19:18:32" endtimestamp="1942.463386" result="fail" />
+          <title>90% 档：校验 SOC 精确等于 90% 并记录</title>
+          <testcaseid>27d72da2-675d-4adc-bd49-e9331868e140</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:18:32" timestamp="1942.463386">
+          <verdict time="2026-11-30 19:18:39" timestamp="1949.463386" endtime="2026-11-30 19:18:39" endtimestamp="1949.463386" result="none" />
+          <title>90% 档：断电复位 IBS</title>
+          <testcaseid>fc4bb8eb-7bf1-4c99-bd0c-7faad0c5eabd</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:18:39" timestamp="1949.463386">
+          <verdict time="2026-11-30 19:19:39" timestamp="2009.463386" endtime="2026-11-30 19:19:39" endtimestamp="2009.463386" result="none" />
+          <title>90% 档：静置：按 SOC_PointRest_ms</title>
+          <testcaseid>943e7f79-4f23-44c1-9019-ec202bfd82ba</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:19:39" timestamp="2009.463386">
+          <verdict time="2026-11-30 19:19:41" timestamp="2011.163386" endtime="2026-11-30 19:19:41" endtimestamp="2011.163386" result="fail" />
+          <title>90% 档：校验 SOC_STATE=2 并记录静置后 SOC</title>
+          <testcaseid>9114002a-29c6-4666-8414-bc73b798a864</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:19:41" timestamp="2011.163386">
+          <verdict time="2026-11-30 19:19:43" timestamp="2012.663386" endtime="2026-11-30 19:19:43" endtimestamp="2012.663386" result="pass" />
+          <title>80% 档：读取静置后 SOC</title>
+          <testcaseid>2d9f0e22-2df8-4ea5-a85d-6dc5c65a0584</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:19:43" timestamp="2012.663386">
+          <verdict time="2026-11-30 19:20:44" timestamp="2074.463386" endtime="2026-11-30 19:20:44" endtimestamp="2074.463386" result="fail" />
+          <title>80% 档：放电至 IBS 报告 SOC 达到 80%</title>
+          <testcaseid>610c77db-f7be-40d6-ab9f-42770f443529</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:20:44" timestamp="2074.463386">
+          <verdict time="2026-11-30 19:20:46" timestamp="2075.963386" endtime="2026-11-30 19:20:46" endtimestamp="2075.963386" result="pass" />
+          <title>80% 档：调节后读取 SOC</title>
+          <testcaseid>e771e6c3-fdcf-49e4-a84c-db0b041a754f</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:20:46" timestamp="2075.963386">
+          <verdict time="2026-11-30 19:21:48" timestamp="2137.763386" endtime="2026-11-30 19:21:48" endtimestamp="2137.763386" result="fail" />
+          <title>80% 档：反向放电至 SOC 达到 80%</title>
+          <testcaseid>a145d9e7-374e-45ee-bc0d-7ddfe6f0a573</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:21:48" timestamp="2137.763386">
+          <verdict time="2026-11-30 19:21:49" timestamp="2139.263386" endtime="2026-11-30 19:21:49" endtimestamp="2139.263386" result="fail" />
+          <title>80% 档：校验 SOC 精确等于 80% 并记录</title>
+          <testcaseid>f188b99a-2d2c-4e3a-8210-06bf13bb88de</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:21:49" timestamp="2139.263386">
+          <verdict time="2026-11-30 19:21:56" timestamp="2146.263386" endtime="2026-11-30 19:21:56" endtimestamp="2146.263386" result="none" />
+          <title>80% 档：断电复位 IBS</title>
+          <testcaseid>761e4c38-95b6-41ea-8b41-459dcaa3b7e7</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:21:56" timestamp="2146.263386">
+          <verdict time="2026-11-30 19:22:56" timestamp="2206.263386" endtime="2026-11-30 19:22:56" endtimestamp="2206.263386" result="none" />
+          <title>80% 档：静置：按 SOC_PointRest_ms</title>
+          <testcaseid>a1673157-f490-49e7-a621-c0ee360ad234</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:22:56" timestamp="2206.263386">
+          <verdict time="2026-11-30 19:22:58" timestamp="2207.963386" endtime="2026-11-30 19:22:58" endtimestamp="2207.963386" result="fail" />
+          <title>80% 档：校验 SOC_STATE=2 并记录静置后 SOC</title>
+          <testcaseid>f3b86595-dc0e-451a-9533-642d8192276e</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:22:58" timestamp="2207.963386">
+          <verdict time="2026-11-30 19:22:59" timestamp="2209.463386" endtime="2026-11-30 19:22:59" endtimestamp="2209.463386" result="pass" />
+          <title>70% 档：读取静置后 SOC</title>
+          <testcaseid>aca1d263-0e23-43e0-a05b-fc87a0f95521</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:22:59" timestamp="2209.463386">
+          <verdict time="2026-11-30 19:24:01" timestamp="2271.263386" endtime="2026-11-30 19:24:01" endtimestamp="2271.263386" result="fail" />
+          <title>70% 档：放电至 IBS 报告 SOC 达到 70%</title>
+          <testcaseid>519ccabc-0b50-40ff-bd56-1e2a3df7301b</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:24:01" timestamp="2271.263386">
+          <verdict time="2026-11-30 19:24:03" timestamp="2272.763386" endtime="2026-11-30 19:24:03" endtimestamp="2272.763386" result="pass" />
+          <title>70% 档：调节后读取 SOC</title>
+          <testcaseid>a63766b8-bca0-4eac-b0a3-6aadffbf0c7c</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:24:03" timestamp="2272.763386">
+          <verdict time="2026-11-30 19:25:05" timestamp="2334.563386" endtime="2026-11-30 19:25:05" endtimestamp="2334.563386" result="fail" />
+          <title>70% 档：反向放电至 SOC 达到 70%</title>
+          <testcaseid>4aced873-fb67-4ab0-93e5-efcc53f29ac3</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:25:05" timestamp="2334.563386">
+          <verdict time="2026-11-30 19:25:06" timestamp="2336.063386" endtime="2026-11-30 19:25:06" endtimestamp="2336.063386" result="fail" />
+          <title>70% 档：校验 SOC 精确等于 70% 并记录</title>
+          <testcaseid>55062b88-0604-4057-9cd1-1aee84f4d4db</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:25:06" timestamp="2336.063386">
+          <verdict time="2026-11-30 19:25:13" timestamp="2343.063386" endtime="2026-11-30 19:25:13" endtimestamp="2343.063386" result="none" />
+          <title>70% 档：断电复位 IBS</title>
+          <testcaseid>cd4cd0fd-22a4-42d1-8989-ef2bdb38f735</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:25:13" timestamp="2343.063386">
+          <verdict time="2026-11-30 19:26:13" timestamp="2403.063386" endtime="2026-11-30 19:26:13" endtimestamp="2403.063386" result="none" />
+          <title>70% 档：静置：按 SOC_PointRest_ms</title>
+          <testcaseid>065b5eed-9db0-4cef-86ce-534df74ec7e5</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:26:13" timestamp="2403.063386">
+          <verdict time="2026-11-30 19:26:15" timestamp="2404.763386" endtime="2026-11-30 19:26:15" endtimestamp="2404.763386" result="fail" />
+          <title>70% 档：校验 SOC_STATE=2 并记录静置后 SOC</title>
+          <testcaseid>3db7c5af-4a37-40ec-8b75-3088d5e48049</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:26:15" timestamp="2404.763386">
+          <verdict time="2026-11-30 19:26:16" timestamp="2406.263386" endtime="2026-11-30 19:26:16" endtimestamp="2406.263386" result="pass" />
+          <title>60% 档：读取静置后 SOC</title>
+          <testcaseid>2c4e7b2d-071b-44db-ab0b-d83d267a917e</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:26:16" timestamp="2406.263386">
+          <verdict time="2026-11-30 19:27:18" timestamp="2468.063386" endtime="2026-11-30 19:27:18" endtimestamp="2468.063386" result="fail" />
+          <title>60% 档：放电至 IBS 报告 SOC 达到 60%</title>
+          <testcaseid>e9bc861d-c615-43df-a10a-9816ec1a16b0</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:27:18" timestamp="2468.063386">
+          <verdict time="2026-11-30 19:27:20" timestamp="2469.563386" endtime="2026-11-30 19:27:20" endtimestamp="2469.563386" result="pass" />
+          <title>60% 档：调节后读取 SOC</title>
+          <testcaseid>a463f239-2471-4611-8560-7a5dbe4a065c</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:27:20" timestamp="2469.563386">
+          <verdict time="2026-11-30 19:28:21" timestamp="2531.363386" endtime="2026-11-30 19:28:21" endtimestamp="2531.363386" result="fail" />
+          <title>60% 档：反向放电至 SOC 达到 60%</title>
+          <testcaseid>a13dd2fc-1b7b-44e7-9ab4-866b17fd5b46</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:28:21" timestamp="2531.363386">
+          <verdict time="2026-11-30 19:28:23" timestamp="2532.863386" endtime="2026-11-30 19:28:23" endtimestamp="2532.863386" result="fail" />
+          <title>60% 档：校验 SOC 精确等于 60% 并记录</title>
+          <testcaseid>fc063697-19b2-4a2c-99a1-8610adb806f4</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:28:23" timestamp="2532.863386">
+          <verdict time="2026-11-30 19:28:30" timestamp="2539.863386" endtime="2026-11-30 19:28:30" endtimestamp="2539.863386" result="none" />
+          <title>60% 档：断电复位 IBS</title>
+          <testcaseid>3c1eaabe-7cd3-46d1-95f8-f5b9ec4019f0</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:28:30" timestamp="2539.863386">
+          <verdict time="2026-11-30 19:29:30" timestamp="2599.863386" endtime="2026-11-30 19:29:30" endtimestamp="2599.863386" result="none" />
+          <title>60% 档：静置：按 SOC_PointRest_ms</title>
+          <testcaseid>110b9529-8aeb-4700-9fd1-4f384a60abb1</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:29:30" timestamp="2599.863386">
+          <verdict time="2026-11-30 19:29:32" timestamp="2601.563386" endtime="2026-11-30 19:29:32" endtimestamp="2601.563386" result="fail" />
+          <title>60% 档：校验 SOC_STATE=2 并记录静置后 SOC</title>
+          <testcaseid>54db9eab-20d5-481b-a7d3-0224e0901ad4</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:29:32" timestamp="2601.563386">
+          <verdict time="2026-11-30 19:29:33" timestamp="2603.063386" endtime="2026-11-30 19:29:33" endtimestamp="2603.063386" result="pass" />
+          <title>50% 档：读取静置后 SOC</title>
+          <testcaseid>0cad6980-b873-41e2-9f0e-c96104e4f5b8</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:29:33" timestamp="2603.063386">
+          <verdict time="2026-11-30 19:30:35" timestamp="2664.863386" endtime="2026-11-30 19:30:35" endtimestamp="2664.863386" result="fail" />
+          <title>50% 档：放电至 IBS 报告 SOC 达到 50%</title>
+          <testcaseid>684849ea-88ef-4a2d-aa1b-acfa455f84b6</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:30:35" timestamp="2664.863386">
+          <verdict time="2026-11-30 19:30:36" timestamp="2666.363386" endtime="2026-11-30 19:30:36" endtimestamp="2666.363386" result="pass" />
+          <title>50% 档：调节后读取 SOC</title>
+          <testcaseid>54fd2d5b-70c7-4c79-a0eb-eab662e7caeb</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:30:36" timestamp="2666.363386">
+          <verdict time="2026-11-30 19:31:38" timestamp="2728.163386" endtime="2026-11-30 19:31:38" endtimestamp="2728.163386" result="fail" />
+          <title>50% 档：反向放电至 SOC 达到 50%</title>
+          <testcaseid>92f59ee7-132d-42a1-a958-8428306ad56d</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:31:38" timestamp="2728.163386">
+          <verdict time="2026-11-30 19:31:40" timestamp="2729.663386" endtime="2026-11-30 19:31:40" endtimestamp="2729.663386" result="fail" />
+          <title>50% 档：校验 SOC 精确等于 50% 并记录</title>
+          <testcaseid>9fc2ef48-88c3-477e-91ca-0b1979e02047</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:31:40" timestamp="2729.663386">
+          <verdict time="2026-11-30 19:31:47" timestamp="2736.663386" endtime="2026-11-30 19:31:47" endtimestamp="2736.663386" result="none" />
+          <title>50% 档：断电复位 IBS</title>
+          <testcaseid>d80ffc3e-af6d-45be-8314-086ce6889099</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:31:47" timestamp="2736.663386">
+          <verdict time="2026-11-30 19:32:47" timestamp="2796.663386" endtime="2026-11-30 19:32:47" endtimestamp="2796.663386" result="none" />
+          <title>50% 档：静置：按 SOC_PointRest_ms</title>
+          <testcaseid>1fe8eb6f-4221-4b71-a43b-730268773daa</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:32:47" timestamp="2796.663386">
+          <verdict time="2026-11-30 19:32:48" timestamp="2798.363386" endtime="2026-11-30 19:32:48" endtimestamp="2798.363386" result="fail" />
+          <title>50% 档：校验 SOC_STATE=2 并记录静置后 SOC</title>
+          <testcaseid>4caec747-a9f8-40e2-9fc5-86af5db1ecfe</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:32:48" timestamp="2798.363386">
+          <verdict time="2026-11-30 19:32:48" timestamp="2798.413386" endtime="2026-11-30 19:32:48" endtimestamp="2798.413386" result="none" />
+          <title>断开电池，保持 IBS 支路接通</title>
+          <testcaseid>5f51bbbf-2912-450e-b42f-b311e9c34502</testcaseid>
+        </testcase>
+        <title>SOC 自校准功能测试（满充矫正法）</title>
+        <seqend endtime="2026-11-30 19:32:50" endtimestamp="2799.563386" />
+      </testsequence>
+      <testsequence starttime="2026-11-30 19:32:50" timestamp="2799.563386">
+        <testcase starttime="2026-11-30 19:32:50" timestamp="2799.713386">
+          <verdict time="2026-11-30 19:32:53" timestamp="2802.780386" endtime="2026-11-30 19:32:53" endtimestamp="2802.780386" result="pass" />
+          <title>继电器置 (0,0,0)、启动电压供电、取温后按中值设压</title>
+          <testcaseid>a105c766-9ed8-419c-8855-cc9a52953881</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:32:53" timestamp="2802.780386">
+          <verdict time="2026-11-30 19:32:54" timestamp="2804.280386" endtime="2026-11-30 19:32:54" endtimestamp="2804.280386" result="fail" />
+          <title>检查初始标定状态：有效 SOC 且 SOC_STATE=2</title>
+          <testcaseid>da113295-05f4-4c53-9b82-c0e2be413aa0</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:32:54" timestamp="2804.280386">
+          <verdict time="2026-11-30 19:33:57" timestamp="2866.537386" endtime="2026-11-30 19:33:57" endtimestamp="2866.537386" result="fail" />
+          <title>读取三个 DID 标定字段，结束后断电 60 s 重启 IBS</title>
+          <testcaseid>d3ee45d1-8a94-4d36-960a-ef741d8aa31f</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:33:57" timestamp="2866.537386">
+          <verdict time="2026-11-30 19:33:58" timestamp="2868.037386" endtime="2026-11-30 19:33:58" endtimestamp="2868.037386" result="fail" />
+          <title>重启后检查 SOC_STATE 不为 2</title>
+          <testcaseid>b5b1270b-2b11-4056-91c0-3e7dddd9e5ea</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:33:58" timestamp="2868.037386">
+          <verdict time="2026-11-30 19:35:00" timestamp="2929.537386" endtime="2026-11-30 19:35:00" endtimestamp="2929.537386" result="pass" />
+          <title>按温度中值两个 10 A 限流保持 25 min</title>
+          <testcaseid>fd369a57-8f92-4f50-8054-6a0902d56b61</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:35:00" timestamp="2929.537386">
+          <verdict time="2026-11-30 19:35:01" timestamp="2931.037386" endtime="2026-11-30 19:35:01" endtimestamp="2931.037386" result="fail" />
+          <title>检查满充结果 SOC=100、SOC_STATE=2</title>
+          <testcaseid>a1ba2c31-2c4d-4e20-b9e6-52ceb23cadf5</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 19:35:01" timestamp="2931.037386">
+          <verdict time="2026-11-30 19:35:33" timestamp="2962.652386" endtime="2026-11-30 19:35:33" endtimestamp="2962.652386" result="fail" />
+          <title>配置 SOCWU，观察 30 min 无唤醒后降压等待唤醒并判唤醒原因</title>
+          <testcaseid>d987246e-b2fa-43c6-a96e-cb3f2a5549b1</testcaseid>
+        </testcase>
+        <title>低SOC唤醒（静置法）</title>
+        <seqend endtime="2026-11-30 19:35:34" endtimestamp="2963.602386" />
+      </testsequence>
+      <testsequence starttime="2026-11-30 19:35:34" timestamp="2963.602386">
+        <testcase starttime="2026-11-30 19:35:35" timestamp="2964.752386">
+          <verdict time="2026-11-30 20:54:10" timestamp="7679.944386" endtime="2026-11-30 20:54:10" endtimestamp="7679.944386" result="fail" />
+          <title>复位测试：反复上下电</title>
+          <testcaseid>5d1a7c92-3b64-4e18-9a72-6c0d4f81b2e5</testcaseid>
+        </testcase>
+        <title>复位测试：反复上下电</title>
+        <seqend endtime="2026-11-30 20:54:11" endtimestamp="7680.494386" />
+      </testsequence>
+      <testsequence starttime="2026-11-30 20:54:11" timestamp="7680.494386">
+        <testcase starttime="2026-11-30 20:54:11" timestamp="7680.644386">
+          <verdict time="2026-11-30 20:54:11" timestamp="7681.144386" endtime="2026-11-30 20:54:11" endtimestamp="7681.144386" result="fail" />
+          <title>SOF-充、放电唤醒请求测试：第一次</title>
+          <testcaseid>cc7c3d4b-8952-4dc4-b599-61cd66df3501</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 20:54:11" timestamp="7681.144386">
+          <verdict time="2026-11-30 20:54:12" timestamp="7681.644386" endtime="2026-11-30 20:54:12" endtimestamp="7681.644386" result="fail" />
+          <title>SOF-充、放电唤醒请求测试：第二次</title>
+          <testcaseid>cc7c3d4b-8952-4dc4-b599-61cd66df3502</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 20:54:12" timestamp="7681.644386">
+          <verdict time="2026-11-30 20:54:12" timestamp="7682.144386" endtime="2026-11-30 20:54:12" endtimestamp="7682.144386" result="fail" />
+          <title>SOF-充、放电唤醒请求测试：第三次</title>
+          <testcaseid>cc7c3d4b-8952-4dc4-b599-61cd66df3503</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 20:54:12" timestamp="7682.144386">
+          <verdict time="2026-11-30 20:54:13" timestamp="7682.644386" endtime="2026-11-30 20:54:13" endtimestamp="7682.644386" result="fail" />
+          <title>SOF-充、放电唤醒请求测试：第四次</title>
+          <testcaseid>cc7c3d4b-8952-4dc4-b599-61cd66df3504</testcaseid>
+        </testcase>
+        <testcase starttime="2026-11-30 20:54:13" timestamp="7682.644386">
+          <verdict time="2026-11-30 20:54:13" timestamp="7683.144386" endtime="2026-11-30 20:54:13" endtimestamp="7683.144386" result="fail" />
+          <title>SOF-充、放电唤醒请求测试：第五次</title>
+          <testcaseid>cc7c3d4b-8952-4dc4-b599-61cd66df3505</testcaseid>
+        </testcase>
+        <title>SOF-充、放电唤醒请求测试</title>
+        <seqend endtime="2026-11-30 20:54:14" endtimestamp="7683.694386" />
+      </testsequence>
+      <testsequence starttime="2026-11-30 20:54:14" timestamp="7683.694386">
+        <testcase starttime="2026-11-30 20:54:14" timestamp="7683.844386">
+          <verdict time="2026-11-30 23:38:05" timestamp="17514.944386" endtime="2026-11-30 23:38:05" endtimestamp="17514.944386" result="fail" />
+          <title>SOC 唤醒请求：第 1 次</title>
+          <testcaseid>a93611fe-5729-4eac-9a28-00b770ea49ae</testcaseid>
+        </testcase>
+        <title>SOC 唤醒请求测试</title>
+        <seqend endtime="2026-11-30 23:38:06" endtimestamp="17515.494386" />
+      </testsequence>
+      <title>基本功能测试</title>
+    </testgroup>
+    <verdict time="2026-11-30 23:38:06" timestamp="17515.494386" endtime="2026-11-30 23:38:06" endtimestamp="17515.494386" result="fail" />
+    <title>IBSTest_1</title>
+    <variantinfo>
+      <variantproperty>
+        <name>Mode</name>
+        <value>Test</value>
+        <modifiable>true</modifiable>
+      </variantproperty>
+    </variantinfo>
+  </testunit>
+  <verdict time="2026-11-30 23:38:06" timestamp="17515.494386" endtime="2026-11-30 23:38:06" endtimestamp="17515.494386" result="fail" />
+  <title>BaseTest</title>
+  <engineer>
+    <xinfo>
+      <name>Windows Login Name</name>
+      <description>admin</description>
+    </xinfo>
+  </engineer>
+  <testsetup>
+    <xinfo>
+      <name>Version</name>
+      <description>CANoe.ISO11783.J1939.CANopen.CAN.LIN.MOST.FlexRay.J1587.Ethernet.Car2x.A429.AMD/XCP.Scope /pro 12.0.75</description>
+    </xinfo>
+    <xinfo>
+      <name>Configuration</name>
+      <description>E:\Workcontent\IBS_TMP\IBS_TMP\02_TestEngineeringCode\03_IBSTest_CANoe\01_LIN_TestConfig\LINTestProject.cfg</description>
+    </xinfo>
+    <xinfo>
+      <name>Database CAB500_CANDbc on Network</name>
+      <description>E:\Workcontent\IBS_TMP\IBS_TMP\02_TestEngineeringCode\03_IBSTest_CANoe\01_LIN_TestConfig\DateBase\CAB500_CANDbc.dbc (2026-10-30 13:49:26)</description>
+    </xinfo>
+    <xinfo>
+      <name>Database MAXUS_LIN_V3 on LIN</name>
+      <description>E:\Workcontent\IBS_TMP\IBS_TMP\02_TestEngineeringCode\03_IBSTest_CANoe\01_LIN_TestConfig\DateBase\MAXUS_LIN_V3.ldf (2026-10-30 13:49:26)</description>
+    </xinfo>
+    <xinfo>
+      <name>Diagnostic Description of IBS</name>
+      <description>Base_Variant, en-US, E:\Workcontent\IBS_TMP\IBS_TMP\02_TestEngineeringCode\03_IBSTest_CANoe\01_LIN_TestConfig\DateBase\ECU_IBS_Diag.cdd</description>
+    </xinfo>
+    <xinfo>
+      <name>Test Configuration</name>
+      <description>BaseTest</description>
+    </xinfo>
+    <xinfo>
+      <name>Windows Computer Name</name>
+      <description>DESKTOP-KQUUS4J</description>
+    </xinfo>
+    <xinfo>
+      <name>Nodelayer Module J1939TestServiceLibraryNL</name>
+      <description>J1939 Test Service Library for CANoe, Version 12.0.75.0, C:\Program Files\Vector CANoe 12.0\Exec32\J1939TestServiceLibraryNL.dll</description>
+    </xinfo>
+    <xinfo>
+      <name>Nodelayer Module CANstress_NL</name>
+      <description>CANstress NodeLayer for CANoe Version 3.1.0, C:\Program Files\Vector CANoe 12.0\Exec32\CANstress_NL.dll</description>
+    </xinfo>
+    <xinfo>
+      <name>Nodelayer Module FRStressNL</name>
+      <description>FRstress NL Version 1.0.27, C:\Program Files\Vector CANoe 12.0\Exec32\FRStressNL.dll</description>
+    </xinfo>
+    <xinfo>
+      <name>Nodelayer Module C2X_IL</name>
+      <description>Car2x Interaction Layer for Vector CANalyzer.Car2x/CANoe.Car2x, Version 12.0.75, C:\Program Files\Vector CANoe 12.0\Exec32\C2X_IL.dll</description>
+    </xinfo>
+    <info>
+      <name>测试人员</name>
+      <description>Test01</description>
+    </info>
+    <info>
+      <name>公司信息</name>
+      <description>上海慧飞汽车科技有限公司</description>
+    </info>
+  </testsetup>
+  <hardware name="CAN Channel Interfaces" category="CategoryCANIF">
+    <xinfoset type="device">
+      <xinfoobject type="device">
+        <xinfo key="channel">
+          <name>Channel</name>
+          <description>1</description>
+        </xinfo>
+        <xinfo key="device">
+          <name>Device</name>
+          <description>VN1640</description>
+        </xinfo>
+        <xinfo key="serialnumber">
+          <name>Serial number</name>
+          <description>56059</description>
+        </xinfo>
+        <xinfo key="driverdllversion">
+          <name>Driver DLL version</name>
+          <description>9.8.18</description>
+        </xinfo>
+        <xinfo key="driverversion">
+          <name>Driver version</name>
+          <description>9.3.24</description>
+        </xinfo>
+      </xinfoobject>
+    </xinfoset>
+  </hardware>
+  <hardware name="LIN Channel Interfaces" category="CategoryLINIF">
+    <xinfoset type="device">
+      <xinfoobject type="device">
+        <xinfo key="channel">
+          <name>Channel</name>
+          <description>1</description>
+        </xinfo>
+        <xinfo key="device">
+          <name>Device</name>
+          <description>VN1640</description>
+        </xinfo>
+        <xinfo key="serialnumber">
+          <name>Serial number</name>
+          <description>56059</description>
+        </xinfo>
+        <xinfo key="driverdllversion">
+          <name>Driver DLL version</name>
+          <description>9.8.18</description>
+        </xinfo>
+        <xinfo key="driverversion">
+          <name>Driver version</name>
+          <description>9.3.24</description>
+        </xinfo>
+        <xinfo key="firmwareversion">
+          <name>LIN Firmware version</name>
+          <description>1.61</description>
+        </xinfo>
+      </xinfoobject>
+    </xinfoset>
+  </hardware>
+</testreport>

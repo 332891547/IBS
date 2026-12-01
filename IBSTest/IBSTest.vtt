@@ -4824,6 +4824,13 @@ else
               <const>0</const>
             </source>
           </variable_definition>
+          <variable_definition>
+            <name>WindowRxBase</name>
+            <type>int</type>
+            <source>
+              <const>0</const>
+            </source>
+          </variable_definition>
         </variables>
         <breakonfail>false</breakonfail>
         <caplinline>
@@ -4978,6 +4985,10 @@ write("[SLEEP][POINT][BEGIN] V=%.1f repeats=%d t=%I64d", OutPutVoltage, (int)sys
               <unit>ms</unit>
             </time>
           </wait>
+          <caplinline>
+            <title>记录开窗前 CAB1500 帧数</title>
+            <code>WindowRxBase = (int)@sysvar::CAB1500_500::CANMsg_RxCounter;</code>
+          </caplinline>
           <set>
             <title>触发积分窗口</title>
             <in>
@@ -5066,6 +5077,19 @@ write("[SLEEP][TIMEOUT] window_ms=%d timeout_ms=%d", (int)syspar::IBS::SC_Integr
             </expected>
           </statecheck>
           <statecheck>
+            <title>判据：积分窗口收到 CAB1500 帧</title>
+            <expected>
+              <compare>
+                <value>
+                  <dbobject>SysVar_BEGIN_OF_OBJECT|1|CANMsg_RxCounter|CAB1500_500|-1|0|END_OF_OBJECT_SysVar|</dbobject>
+                </value>
+                <gt>
+                  <variable>WindowRxBase</variable>
+                </gt>
+              </compare>
+            </expected>
+          </statecheck>
+          <statecheck>
             <title>判据：平均电流严格小于 0.250 mA</title>
             <expected>
               <compare>
@@ -5118,6 +5142,13 @@ write("[SLEEP][TIMEOUT] window_ms=%d timeout_ms=%d", (int)syspar::IBS::SC_Integr
           </variable_definition>
           <variable_definition>
             <name>IntegrationTimeoutMs</name>
+            <type>int</type>
+            <source>
+              <const>0</const>
+            </source>
+          </variable_definition>
+          <variable_definition>
+            <name>WindowRxBase</name>
             <type>int</type>
             <source>
               <const>0</const>
@@ -5267,6 +5298,10 @@ write("[SLEEP][TIMEOUT] window_ms=%d timeout_ms=%d", (int)syspar::IBS::SC_Integr
             <unit>ms</unit>
           </time>
         </wait>
+        <caplinline>
+          <title>记录开窗前 CAB1500 帧数</title>
+          <code>WindowRxBase = (int)@sysvar::CAB1500_500::CANMsg_RxCounter;</code>
+        </caplinline>
         <set>
           <title>触发积分窗口</title>
           <in>
@@ -5353,6 +5388,19 @@ write("[WORK][WINDOW] window_ms=%d timeout_ms=%d min_s=%.3f",
               <ge>
                 <variable>WindowSecondsMin</variable>
               </ge>
+            </compare>
+          </expected>
+        </statecheck>
+        <statecheck>
+          <title>判据：积分窗口收到 CAB1500 帧</title>
+          <expected>
+            <compare>
+              <value>
+                <dbobject>SysVar_BEGIN_OF_OBJECT|1|CANMsg_RxCounter|CAB1500_500|-1|0|END_OF_OBJECT_SysVar|</dbobject>
+              </value>
+              <gt>
+                <variable>WindowRxBase</variable>
+              </gt>
             </compare>
           </expected>
         </statecheck>
