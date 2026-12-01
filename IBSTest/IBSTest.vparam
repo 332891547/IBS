@@ -314,6 +314,20 @@ SelectorType	[Mode]		Normal	Test
 IBS::OV_Hold_ms	Auto	18 V 保持监控 ms，原文 60 min	3600000	20000
 IBS::OV_TempStable_ms	Auto	温度连续符合 ms，确认值 5 min	300000	20000
 
+Group	SOC 状态转换计时
+
+ScalarSingleRecord
+
+Name	Type	Info	Value
+IBS::SOCST_StartupVoltage_V	Float	启动电压 V	12.0
+IBS::SOCST_ChargeLimit_A	Float	充电限流 A	0.5
+IBS::SOCST_DischargeLimit_A	Float	放电限流 A	0.5
+IBS::SOCST_PowerOff_ms	Integer	断电保持时间 ms	6000
+IBS::SOCST_State3Timeout_ms	Integer	等待 SOC_STATE=3 超时 ms	5000
+IBS::SOCST_State1Timeout_ms	Integer	等待 SOC_STATE=1 超时 ms	30000
+IBS::SOCST_VoltageTimeout_ms	Integer	DVM 到压超时 ms	5000
+IBS::SOCST_VoltageTolerance_V	Float	DVM 到压容差 V	0.5
+
 Group	7.13复位测试
 
 ScalarSingleRecord
